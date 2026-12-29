@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Mobile Dashboard — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded-full bg-sidebar-hover text-on-sidebar font-label text-label-sm">Faculty</span>
+      <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">
+        AD
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Faculty Greeting -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between gap-3">
+      <div>
+        <span class="font-label text-label-sm text-on-teal-surface">Academic Session 2026–27</span>
+        <h1 class="font-headline text-headline-md-mobile text-on-surface">Admin</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" style="margin:0;">Department Coordinator</p>
+        <p id="fac-mob-date" class="font-label text-label-sm text-on-surface-variant tabular-nums" style="margin:2px 0 0 0;"></p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm shrink-0">
+        Faculty
+      </span>
+    </section>
+
+    <!-- 2x2 KPI Grid -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Total Students</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0</span>
+        <span class="font-body text-body-sm text-on-teal-surface">3 Academic Years</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Eligible (≥75%)</span>
+        <span class="font-headline text-headline-md-mobile text-success tabular-nums">0</span>
+        <span class="font-body text-body-sm text-on-success-surface">Meets 75% rule</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">At-Risk (&lt;75%)</span>
+        <span class="font-headline text-headline-md-mobile text-on-danger-surface tabular-nums">0</span>
+        <span class="font-body text-body-sm text-on-danger-surface">Needs follow-up</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Day / Hostel</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0 / 0</span>
+        <span class="font-body text-body-sm text-on-surface-variant">Day Scholar • Hosteller</span>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <h2 class="font-title text-card-title text-on-surface">Quick Actions</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../faculty-mobile-students/FacultyMobileStudents.html" class="p-3 rounded-xl bg-primary text-on-primary flex items-center gap-2.5 font-label text-label-md hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Students</span>
+        </a>
+        <a href="../faculty-mobile-marks/FacultyMobileMarks.html" class="p-3 rounded-xl bg-primary-surface text-on-primary-surface flex items-center gap-2.5 font-label text-label-md hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Enter Marks</span>
+        </a>
+        <a href="../faculty-mobile-attendance/FacultyMobileAttendance.html" class="p-3 rounded-xl border border-border bg-surface text-on-surface flex items-center gap-2.5 font-label text-label-md hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span>Attendance</span>
+        </a>
+        <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="p-3 rounded-xl border border-border bg-surface text-on-surface flex items-center gap-2.5 font-label text-label-md hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="settings" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span>Policy &amp; More</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Academic Year Distribution -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <h2 class="font-title text-card-title text-on-surface">Students by Academic Year</h2>
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2 text-body-sm">
+          <span class="text-on-surface font-medium truncate">Second Year (Sem 3 &amp; 4)</span>
+          <span class="font-title text-title-sm text-on-surface tabular-nums shrink-0 whitespace-nowrap">0 students</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+          <div class="h-full bg-primary rounded-full" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-body-sm pt-1">
+          <span class="text-on-surface font-medium truncate">Third Year (Sem 5 &amp; 6)</span>
+          <span class="font-title text-title-sm text-on-surface tabular-nums shrink-0 whitespace-nowrap">0 students</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+          <div class="h-full bg-teal rounded-full" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-body-sm pt-1">
+          <span class="text-on-surface font-medium truncate">Final Year (Sem 7 &amp; 8)</span>
+          <span class="font-title text-title-sm text-on-surface tabular-nums shrink-0 whitespace-nowrap">0 students</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+          <div class="h-full bg-success rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Faculty Mobile Bottom Navigation -->
+  <nav aria-label="Faculty Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 gap-1 sticky bottom-0 z-30">
+    <a href="../faculty-mobile-dashboard/FacultyMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../faculty-mobile-students/FacultyMobileStudents.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Students</span>
+    </a>
+    <a href="../faculty-mobile-attendance/FacultyMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../faculty-mobile-marks/FacultyMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="settings" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>lucide.createIcons();</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

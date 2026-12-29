@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/captures/
+.DS_Store
+Thumbs.db

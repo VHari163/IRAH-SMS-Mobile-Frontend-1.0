@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Mobile Students — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded-full bg-sidebar-hover text-on-sidebar font-label text-label-sm">Faculty</span>
+      <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">
+        AD
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Header -->
+    <div>
+      <h1 class="font-headline text-headline-md-mobile text-on-surface">Students</h1>
+      <p class="font-body text-body-sm text-on-surface">0 enrolled in CSE – Data Science • Tap a student to view details</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="relative flex items-center">
+      <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+        <i data-lucide="search" class="w-4 h-4"></i>
+      </span>
+      <input type="search" placeholder="Search by Roll No or Student Name..." aria-label="Search students" class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-border bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <!-- Academic Year Filter Chips (Strictly Second, Third, Final — No First Year) -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <button type="button" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">All Years</button>
+      <button type="button" class="px-3 py-1.5 rounded-full bg-surface border border-border text-on-surface-variant font-label text-label-sm shrink-0">Second Year</button>
+      <button type="button" class="px-3 py-1.5 rounded-full bg-surface border border-border text-on-surface-variant font-label text-label-sm shrink-0">Third Year</button>
+      <button type="button" class="px-3 py-1.5 rounded-full bg-surface border border-border text-on-surface-variant font-label text-label-sm shrink-0">Final Year</button>
+    </div>
+
+    <!-- Semester, Quota & Residence Filters -->
+    <div class="grid grid-cols-3 gap-2">
+      <select id="mob-stu-sem" aria-label="Filter by semester" class="w-full px-2 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+        <option value="all">All Sems</option>
+        <option value="3">Sem 3</option>
+        <option value="4">Sem 4</option>
+        <option value="5">Sem 5</option>
+        <option value="6">Sem 6</option>
+        <option value="7">Sem 7</option>
+        <option value="8">Sem 8</option>
+      </select>
+      <select id="filter-quota" aria-label="Filter by admission quota" class="w-full px-2 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+        <option value="">All Quota</option>
+        <option value="Convener">Convener</option>
+        <option value="Management">Management</option>
+      </select>
+      <select id="filter-residence" aria-label="Filter by residence" class="w-full px-2 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+        <option value="">All Stay</option>
+        <option value="Hosteller">Hosteller</option>
+        <option value="Day Scholar">Day Scholar</option>
+      </select>
+    </div>
+
+    <!-- Student Cards -->
+    <section id="mob-stu-list" class="flex flex-col gap-3"><div class="bg-surface border border-border rounded-xl p-6 text-center text-body-sm text-on-surface-variant">Loading students...</div></section>
+  </main>
+
+  <!-- Read-Only Student Details Modal -->
+  <div id="student-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="sm-name">
+    <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-md flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-border flex items-center justify-between">
+        <div>
+          <span id="sm-roll" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">—</span>
+          <h2 id="sm-name" class="font-headline text-title-md text-on-surface mt-1.5">Student</h2>
+        </div>
+        <button type="button" id="close-sm" aria-label="Close student details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col gap-2.5 text-body-sm">
+        <div class="flex items-center justify-between py-1.5 border-b border-border">
+          <span class="text-on-surface-variant">Year &amp; Semester</span>
+          <span id="sm-year" class="font-label text-on-surface">Third Year (Sem 5)</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-border">
+          <span class="text-on-surface-variant">Attendance</span>
+          <span id="sm-att" class="font-label text-on-success-surface tabular-nums">84.2% (Eligible)</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-border">
+          <span class="text-on-surface-variant">Email</span>
+          <span id="sm-email" class="font-label text-on-surface">ananya.cseds@mtiet.org</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-border">
+          <span class="text-on-surface-variant">Student Mobile</span>
+          <span id="sm-mobile" class="font-label text-on-surface tabular-nums">+91 98765 43210</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5">
+          <span class="text-on-surface-variant">Parent Mobile</span>
+          <span id="sm-parent" class="font-label text-on-surface tabular-nums">+91 94401 11223</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Mobile Bottom Navigation -->
+  <nav aria-label="Faculty Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 gap-1 sticky bottom-0 z-30">
+    <a href="../faculty-mobile-dashboard/FacultyMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../faculty-mobile-students/FacultyMobileStudents.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Students</span>
+    </a>
+    <a href="../faculty-mobile-attendance/FacultyMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../faculty-mobile-marks/FacultyMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="settings" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

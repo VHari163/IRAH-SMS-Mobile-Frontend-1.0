@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Mobile Marks — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <a href="../student-mobile-profile/StudentMobileProfile.html" class="w-8 h-8 rounded-full bg-teal-surface text-on-teal-surface font-label text-label-sm flex items-center justify-center font-semibold">ST</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Header + Semester Selector -->
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="font-headline text-headline-md-mobile text-on-surface">My Marks</h1>
+        <p class="font-body text-body-sm text-on-surface">Second Year • CSE – Data Science</p>
+      </div>
+      <select aria-label="Select Semester" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        <option selected>Semester 3 (II-I)</option>
+        <option>Semester 4 (II-II)</option>
+        <option>Semester 5 (III-I)</option>
+      </select>
+    </div>
+
+    <!-- Exam Type Tabs -->
+    <div class="grid grid-cols-3 gap-2 bg-surface p-1 rounded-xl border border-border">
+      <button type="button" data-exam-tab="published" class="exam-tab py-2 rounded-lg bg-primary text-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Mid-1
+      </button>
+      <button type="button" data-exam-tab="unpublished" class="exam-tab py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Mid-2
+      </button>
+      <button type="button" data-exam-tab="unpublished" class="exam-tab py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Semester
+      </button>
+    </div>
+
+    <!-- Published Marks View -->
+    <section id="marks-published-panel" class="flex flex-col gap-3">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Examination</span>
+          <span id="mob-mk-exam" class="font-headline text-title-md text-on-surface">Mid-Term 1</span>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Score</span>
+          <span id="mob-mk-score" class="font-headline text-title-md text-on-surface tabular-nums">—</span>
+        </div>
+      </div>
+      <div id="mob-marks-list" class="flex flex-col gap-2.5"><div class="bg-surface border border-border rounded-xl p-6 text-center text-body-sm text-on-surface-variant">Loading marks...</div></div>
+    </section>
+
+    <!-- Unpublished Empty State -->
+    <section id="marks-unpublished-panel" hidden class="bg-surface border border-border rounded-xl p-6 text-center flex flex-col items-center gap-2.5">
+      <div class="w-11 h-11 rounded-full bg-primary-surface text-on-primary-surface flex items-center justify-center">
+        <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+      </div>
+      <h2 class="font-title text-title-md text-on-surface">Marks Not Published Yet</h2>
+      <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+        Results for this examination have not been published by your department faculty yet.
+      </p>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Student Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-4 gap-1 sticky bottom-0 z-30">
+    <a href="../student-mobile-dashboard/StudentMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="home" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../student-mobile-attendance/StudentMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../student-mobile-marks/StudentMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../student-mobile-profile/StudentMobileProfile.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="user" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

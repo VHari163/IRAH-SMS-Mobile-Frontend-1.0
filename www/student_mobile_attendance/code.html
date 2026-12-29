@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Mobile Attendance — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <a href="../student-mobile-profile/StudentMobileProfile.html" class="w-8 h-8 rounded-full bg-teal-surface text-on-teal-surface font-label text-label-sm flex items-center justify-center font-semibold">ST</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Page Header + Month Selector -->
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="font-headline text-headline-md-mobile text-on-surface">My Attendance</h1>
+        <p class="font-body text-body-sm text-on-surface">Second Year • Semester 3 (II-I)</p>
+      </div>
+      <select aria-label="Select Month" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        <option>July 2026</option>
+        <option>August 2026</option>
+        <option selected>September 2026</option>
+      </select>
+    </div>
+
+    <!-- Summary KPI Grid -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Classes Absent</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Classes Attended</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Total Classes Conducted</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Overall Percentage</span>
+        <span class="font-headline text-headline-md-mobile text-on-success-surface tabular-nums">0.0%</span>
+      </div>
+    </section>
+
+    <!-- Overall Summary Card -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-sm text-on-surface-variant">Cumulative Attendance</span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">0.0%</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">0 / 0 classes</span>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-success-surface text-on-success-surface font-label text-label-sm font-medium">
+          Eligible
+        </span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-background overflow-hidden border border-border">
+        <div class="h-full bg-success rounded-full" style="width: 0.0%;"></div>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">
+        Minimum 75% attendance is permanently required per MTIET academic policy.
+      </p>
+    </section>
+
+    <!-- Subject-wise Breakdown -->
+    <section id="mob-att-list" class="flex flex-col gap-3"><h2 class="font-title text-title-md text-on-surface">Subject-wise Breakdown</h2><div class="bg-surface border border-border rounded-xl p-6 text-center text-body-sm text-on-surface-variant">Loading attendance...</div></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Student Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-4 gap-1 sticky bottom-0 z-30">
+    <a href="../student-mobile-dashboard/StudentMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="home" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../student-mobile-attendance/StudentMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../student-mobile-marks/StudentMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../student-mobile-profile/StudentMobileProfile.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="user" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

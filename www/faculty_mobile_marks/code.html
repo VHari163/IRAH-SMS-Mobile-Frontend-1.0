@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Mobile Marks — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded-full bg-sidebar-hover text-on-sidebar font-label text-label-sm">Faculty</span>
+      <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">
+        AD
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Page Header -->
+    <div>
+      <h1 class="font-headline text-headline-md-mobile text-on-surface">Marks Management</h1>
+      <p class="font-body text-body-sm text-on-surface">View student examination scores, percentages &amp; pass status</p>
+    </div>
+
+    <!-- Filters Card -->
+    <section class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+        <input id="marks-search" type="search" placeholder="Search by roll number or student name..." aria-label="Search students" class="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Academic Year</span>
+          <select id="marks-year" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" selected>All Years</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">Final Year</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Semester</span>
+          <select id="faculty-marks-sem" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" selected>All Semesters</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Examination Type</span>
+          <select id="marks-exam" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Mid-Term 1" selected>Mid-Term 1</option>
+            <option value="Mid-Term 2">Mid-Term 2</option>
+            <option value="Semester External">Semester External</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Sort Students</span>
+          <select id="marks-sort" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="roll-asc" selected>Roll No. (Asc)</option>
+            <option value="roll-desc">Roll No. (Desc)</option>
+            <option value="pct-desc">Score % (High–Low)</option>
+            <option value="pct-asc">Score % (Low–High)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Marks Data Wrapper -->
+    <div id="faculty-marks-data" class="flex flex-col gap-4">
+      <!-- KPI Summary Grid -->
+      <section class="grid grid-cols-2 gap-2.5">
+        <div class="bg-surface border border-border rounded-xl p-3.5">
+          <p class="font-label text-label-sm text-on-surface-variant">Students with Marks</p>
+          <p id="mk-kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">9</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-3.5">
+          <p class="font-label text-label-sm text-on-surface-variant">Average Score</p>
+          <p id="mk-kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">76.4%</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-3.5">
+          <p class="font-label text-label-sm text-on-success-surface">Passed (≥ 40%)</p>
+          <p id="mk-kpi-pass" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">8</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-3.5">
+          <p class="font-label text-label-sm text-on-danger-surface">Needs Improvement</p>
+          <p id="mk-kpi-fail" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">1</p>
+        </div>
+      </section>
+
+      <!-- Student Examination Marks List -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-sm text-on-surface">Student Marks</h2>
+          <span id="mk-subtitle" class="font-label text-label-sm text-on-surface tabular-nums">Mid-Term 1 • All Years</span>
+        </div>
+        <div id="marks-cards" class="flex flex-col gap-2.5"></div>
+      </section>
+    </div>
+
+    <!-- Empty State (Shown when Semester 6 selected) -->
+    <section id="faculty-marks-empty" hidden class="bg-surface border border-border rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2">
+      <div class="w-11 h-11 rounded-full bg-surface-subtle text-on-surface-variant flex items-center justify-center">
+        <i data-lucide="file-spreadsheet" class="w-5 h-5" aria-hidden="true"></i>
+      </div>
+      <h2 class="font-title text-title-sm text-on-surface">No marks uploaded for Semester 6 yet</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Marks for this semester can be uploaded from the web portal.</p>
+    </section>
+  </main>
+
+  <!-- Single Student Marks Breakdown Modal -->
+  <div id="student-marks-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="sm-modal-title">
+    <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-md max-h-[751px] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-border flex items-center justify-between">
+        <div>
+          <span id="sm-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">23HR1A3201 • Sem 3</span>
+          <h2 id="sm-modal-title" class="font-headline text-title-md text-on-surface mt-1.5">A R Chandana</h2>
+        </div>
+        <button type="button" id="close-student-marks" aria-label="Close student marks details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex flex-col gap-3">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Max Marks</span><p id="sm-max" class="font-headline text-title-md text-on-surface tabular-nums">300</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Obtained</span><p id="sm-obtained" class="font-headline text-title-md text-on-surface tabular-nums">238</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sm-pct" class="font-headline text-title-md text-on-success-surface tabular-nums">79.3%</p></div>
+        </div>
+        <div class="overflow-x-auto border border-border rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-surface-subtle border-b border-border">
+              <tr>
+                <th class="px-2.5 py-2 font-label text-on-surface">Subject</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">Max</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">Obtained</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">%</th>
+              </tr>
+            </thead>
+            <tbody id="sm-tbody" class="divide-y divide-border tabular-nums"></tbody>
+            <tfoot id="sm-tfoot" class="bg-surface-subtle border-t border-border font-label tabular-nums"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Mobile Bottom Navigation -->
+  <nav aria-label="Faculty Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 gap-1 sticky bottom-0 z-30">
+    <a href="../faculty-mobile-dashboard/FacultyMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../faculty-mobile-students/FacultyMobileStudents.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Students</span>
+    </a>
+    <a href="../faculty-mobile-attendance/FacultyMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../faculty-mobile-marks/FacultyMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="settings" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

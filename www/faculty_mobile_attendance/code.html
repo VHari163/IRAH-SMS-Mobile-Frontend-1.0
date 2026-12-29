@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Mobile Attendance — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded-full bg-sidebar-hover text-on-sidebar font-label text-label-sm">Faculty</span>
+      <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">
+        AD
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Page Header -->
+    <div>
+      <h1 class="font-headline text-headline-md-mobile text-on-surface">Attendance Management</h1>
+      <p class="font-body text-body-sm text-on-surface">Monthly attendance percentage &amp; 75% eligibility</p>
+    </div>
+
+    <!-- Filters Card -->
+    <section class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+        <input id="att-search" type="search" placeholder="Search by roll number or student name..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Academic Year</span>
+          <select id="att-year" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" selected>All Years</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">Final Year</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Semester</span>
+          <select id="att-sem" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" selected>All Semesters</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Month</span>
+          <select id="att-month" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+            <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Sort Students</span>
+          <select id="att-sort" class="px-2.5 py-2 rounded-lg border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="roll-asc" selected>Roll No. (Asc)</option>
+            <option value="roll-desc">Roll No. (Desc)</option>
+            <option value="pct-desc">% (High–Low)</option>
+            <option value="pct-asc">% (Low–High)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- KPI Summary Grid -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <div class="bg-surface border border-border rounded-xl p-3.5">
+        <p class="font-label text-label-sm text-on-surface-variant">Total Students</p>
+        <p id="kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">9</p>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5">
+        <p class="font-label text-label-sm text-on-surface-variant">Classes Conducted</p>
+        <p id="kpi-conducted" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">63</p>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5">
+        <p class="font-label text-label-sm text-on-success-surface">Eligible (≥ 75%)</p>
+        <p id="kpi-eligible" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">5</p>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5">
+        <p class="font-label text-label-sm text-on-danger-surface">At Risk (&lt; 75%)</p>
+        <p id="kpi-risk" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">4</p>
+      </div>
+      <div class="col-span-2 bg-surface border border-border rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="font-label text-label-sm text-on-surface-variant">Average Attendance</p>
+          <p id="att-subtitle" class="font-body text-body-sm text-on-surface-variant mt-0.5">Showing December 2026 • All Years</p>
+        </div>
+        <p id="kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums">73.4%</p>
+      </div>
+    </section>
+
+    <!-- Student Monthly Attendance List -->
+    <section class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-sm text-on-surface">Student Monthly Attendance</h2>
+        <span id="student-count-label" class="font-label text-label-sm text-on-surface tabular-nums">9 students</span>
+      </div>
+      <div id="att-cards" class="flex flex-col gap-2.5"></div>
+    </section>
+  </main>
+
+  <!-- Single Student Attendance Breakdown Modal -->
+  <div id="student-detail-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="student-detail-title">
+    <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-md max-h-[751px] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-border flex items-center justify-between">
+        <div>
+          <span id="sd-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">23HR1A3201 • Sem 3</span>
+          <h2 id="student-detail-title" class="font-headline text-title-md text-on-surface mt-1.5">A R Chandana</h2>
+        </div>
+        <button type="button" id="close-student-detail" aria-label="Close student attendance details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex flex-col gap-3">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Total</span><p id="sd-conducted" class="font-headline text-title-md text-on-surface tabular-nums">63</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Attended</span><p id="sd-attended" class="font-headline text-title-md text-on-surface tabular-nums">28</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sd-pct" class="font-headline text-title-md text-on-danger-surface tabular-nums">44.4%</p></div>
+        </div>
+        <div class="overflow-x-auto border border-border rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-surface-subtle border-b border-border">
+              <tr>
+                <th class="px-2.5 py-2 font-label text-on-surface">Subject</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">Total</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">Attended</th>
+                <th class="px-2.5 py-2 font-label text-on-surface text-right">%</th>
+              </tr>
+            </thead>
+            <tbody id="sd-tbody" class="divide-y divide-border tabular-nums"></tbody>
+            <tfoot id="sd-tfoot" class="bg-surface-subtle border-t border-border font-label tabular-nums"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Mobile Bottom Navigation -->
+  <nav aria-label="Faculty Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 gap-1 sticky bottom-0 z-30">
+    <a href="../faculty-mobile-dashboard/FacultyMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../faculty-mobile-students/FacultyMobileStudents.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Students</span>
+    </a>
+    <a href="../faculty-mobile-attendance/FacultyMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../faculty-mobile-marks/FacultyMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../faculty-mobile-settings/FacultyMobileSettings.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="settings" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

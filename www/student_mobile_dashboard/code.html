@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Mobile Dashboard — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[884px] flex flex-col">
+  <!-- Mobile Top App Bar -->
+  <header class="h-14 bg-sidebar text-on-sidebar px-4 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+      <div>
+        <p class="font-title text-title-sm text-on-sidebar leading-tight">IRAH SMS Portal</p>
+        <p class="font-label text-label-sm text-sidebar-muted leading-tight">CSE – Data Science</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <a href="../student-mobile-profile/StudentMobileProfile.html" class="w-8 h-8 rounded-full bg-teal-surface text-on-teal-surface font-label text-label-sm flex items-center justify-center font-semibold">ST</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <!-- Student Identity Banner -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5">
+        <span class="font-label text-label-sm text-on-teal-surface">Loading…</span>
+        <h1 class="font-headline text-headline-md-mobile text-on-surface">Student</h1>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Roll No: —</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-success-surface text-on-success-surface font-label text-label-sm font-medium shrink-0">
+        Eligible
+      </span>
+    </section>
+
+    <!-- September Attendance Card -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary-surface text-on-primary-surface flex items-center justify-center">
+            <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 class="font-title text-card-title text-on-surface">Overall Attendance</h2>
+            <p class="font-label text-label-sm text-on-surface-variant">Latest Month</p>
+          </div>
+        </div>
+        <span class="font-headline text-headline-md-mobile text-success tabular-nums">0.0%</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-background overflow-hidden border border-border">
+        <div class="h-full bg-success rounded-full" style="width: 0%;"></div>
+      </div>
+      <div class="flex items-center justify-between text-body-sm">
+        <span class="text-on-surface-variant tabular-nums">0 / 0 classes • Min <strong class="text-on-surface">75%</strong></span>
+        <a href="../student-mobile-attendance/StudentMobileAttendance.html" class="font-label text-label-md text-primary hover:underline">View details</a>
+      </div>
+    </section>
+
+    <!-- Quick Stats Row -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Total Classes</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0 / 0</span>
+        <span class="font-body text-body-sm text-on-surface-variant">0 missed • 0 at risk</span>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Mid-1 Average</span>
+        <span class="font-headline text-headline-md-mobile text-on-surface tabular-nums">0.0%</span>
+        <span class="font-body text-body-sm text-on-surface-variant">Not published yet</span>
+      </div>
+    </section>
+
+    <!-- Low Attendance Subjects (< 75%) -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-card-title text-on-surface">Low Attendance (&lt; 75%)</h2>
+        <span class="px-2 py-0.5 rounded-full bg-success-surface text-on-success-surface font-label text-label-sm">0 At Risk</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded-lg border border-danger bg-danger-surface/30 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-title text-title-sm text-on-surface">Subject</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">0%</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums">0 / 0 classes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marks Overview -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-card-title text-on-surface">Marks Overview (Mid-1)</h2>
+        <a href="../student-mobile-marks/StudentMobileMarks.html" class="font-label text-label-md text-primary hover:underline">See all</a>
+      </div>
+      <div class="flex flex-col divide-y divide-border">
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-title text-title-sm text-on-surface">DM&amp;GT</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Semester 3 • Mid-Term 1</p>
+          </div>
+          <span class="font-title text-title-sm text-on-surface tabular-nums">27 / 30</span>
+        </div>
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-title text-title-sm text-on-surface">IDS</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Semester 3 • Mid-Term 1</p>
+          </div>
+          <span class="font-title text-title-sm text-on-surface tabular-nums">28 / 30</span>
+        </div>
+        <div class="pt-2.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-title text-title-sm text-on-surface">ADS&amp;A</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Semester 3 • Mid-Term 1</p>
+          </div>
+          <span class="font-title text-title-sm text-on-surface tabular-nums">26 / 30</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monthly Attendance Trend -->
+    <section class="bg-surface border border-border rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-card-title text-on-surface">Monthly Attendance Trend</h2>
+        <span class="font-label text-label-sm text-on-surface-variant">Sem 3</span>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-body-sm">
+            <span class="text-on-surface">July 2026</span>
+            <span class="font-label text-on-surface tabular-nums">85.1%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 85.1%;"></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-body-sm">
+            <span class="text-on-surface">August 2026</span>
+            <span class="font-label text-on-surface tabular-nums">86.2%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 86.2%;"></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-body-sm">
+            <span class="font-label text-on-surface">September 2026 (Latest)</span>
+            <span class="font-label text-on-success-surface tabular-nums">0.0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+            <div class="h-full bg-success rounded-full" style="width: 87.3%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Student Mobile Navigation" class="bg-surface border-t border-border px-2 py-1.5 grid grid-cols-4 gap-1 sticky bottom-0 z-30">
+    <a href="../student-mobile-dashboard/StudentMobileDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg bg-primary-surface text-primary font-label text-label-sm">
+      <i data-lucide="home" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="../student-mobile-attendance/StudentMobileAttendance.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="calendar-check" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Attend</span>
+    </a>
+    <a href="../student-mobile-marks/StudentMobileMarks.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Marks</span>
+    </a>
+    <a href="../student-mobile-profile/StudentMobileProfile.html" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+      <i data-lucide="user" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>lucide.createIcons();</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>
