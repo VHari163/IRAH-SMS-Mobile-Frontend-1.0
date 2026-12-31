@@ -126,11 +126,11 @@
       const mHdr = document.querySelector('header');
       if (mHdr) {
         mHdr.style.height = 'auto';
-        mHdr.style.minHeight = '62px';
-        mHdr.style.padding = '10px 14px';
+        mHdr.style.minHeight = '70px';
+        mHdr.style.padding = '14px 16px';
         mHdr.querySelectorAll('img, a.rounded-full').forEach((el) => {
-          el.style.width = '36px';
-          el.style.height = '36px';
+          el.style.width = '40px';
+          el.style.height = '40px';
         });
         mHdr.querySelectorAll('p').forEach((p) => {
           p.style.margin = '0';
@@ -152,6 +152,11 @@
         document.getElementById('sm-fg-close').onclick = close;
         document.getElementById('sm-fg-ok').onclick = close;
       };
+    }
+    const existingToken = window.SM?.getToken(), existingUser = window.SM?.getUser();
+    if (existingToken && existingUser) {
+      location.replace(existingUser.role === 'STUDENT' ? stuDashUrl : facDashUrl);
+      return;
     }
     const form = document.querySelector('form');
     if (!form) return;
@@ -183,7 +188,7 @@
             method: 'POST',
             body: JSON.stringify({ userId: (emailInp?.value || '').trim(), password: pwInp?.value || '' })
           });
-          window.SM.setSession(data.token, data.user, false);
+          window.SM.setSession(data.token, data.user, true);
           location.href = data.user.role === 'STUDENT' ? stuDashUrl : facDashUrl;
         } catch (err) {
           errBox.textContent = err.message || 'Invalid email/roll number or password.';
@@ -295,11 +300,11 @@
       const mHdr = document.querySelector('header');
       if (mHdr) {
         mHdr.style.height = 'auto';
-        mHdr.style.minHeight = '62px';
-        mHdr.style.padding = '10px 14px';
+        mHdr.style.minHeight = '70px';
+        mHdr.style.padding = '14px 16px';
         mHdr.querySelectorAll('img, a.rounded-full').forEach((el) => {
-          el.style.width = '36px';
-          el.style.height = '36px';
+          el.style.width = '40px';
+          el.style.height = '40px';
         });
         mHdr.querySelectorAll('p').forEach((p) => {
           p.style.margin = '0';
@@ -943,11 +948,13 @@
             const conducted = data.totalConducted ?? (rows[0]?.totalClasses ?? 0);
             const atRisk = data.atRiskCount ?? data.below75Count ?? rows.filter(r => Number(r.percentage || 0) < 75).length;
             const eligible = data.eligibleCount ?? Math.max(0, rows.length - atRisk);
+            const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
             setEl('kpi-total', data.totalStudents ?? rows.length);
             setEl('kpi-conducted', conducted);
             setEl('kpi-avg', (data.averagePercentage ?? 0) + '%');
             setEl('kpi-eligible', eligible);
             setEl('kpi-risk', atRisk);
+            setEl('att-subtitle', `Showing ${monthNames[curMonth] || curMonth} ${curYear} • ${curAcad}`);
             const qStr = (searchInp?.value || '').trim().toLowerCase();
             const sortMode = sortSel?.value || 'roll-asc';
             const filtered = rows.filter(r => !qStr || `${r.rollNumber} ${r.fullName}`.toLowerCase().includes(qStr));
@@ -1099,7 +1106,7 @@
                   const g = gFor(val, max);
                   return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 8px;border-radius:6px;background:#FFFFFF;border:1px solid #E5E9F0;"><span style="color:#64748B;">${lbl}</span><span class="tabular-nums" style="font-weight:600;color:#0F172A;">${has ? `${val} <span style="color:#3157D5;">(${g})</span>` : '—'}</span></div>`;
                 };
-                openModal(`${st.studentName} (${st.rollNumber})`, `<div style="display:flex;flex-direction:column;gap:10px;">${st.records.map(r => `<div class="p-3 rounded-lg bg-surface-subtle border border-border" style="display:flex;flex-direction:column;gap:6px;"><div style="font-weight:600;font-size:14px;color:#0F172A;">${esc(r.subjectName)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">${cell('Mid-1', r.mid1Marks, 30)}${cell('Mid-2', r.mid2Marks, 30)}${cell('Lab / Int', r.internalMarks, 30)}${cell('External', r.externalMarks, 100)}</div></div>`).join('')}</div>`);
+                openModal(`${st.studentName} (${st.rollNumber})`, `<div style="display:flex;flex-direction:column;gap:10px;">${st.records.map(r => `<div class="p-3 rounded-lg bg-surface-subtle border border-border" style="display:flex;flex-direction:column;gap:6px;"><div style="font-weight:600;font-size:14px;color:#0F172A;">${esc(r.subjectName)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">${cell('Mid-1', r.mid1Marks, 30)}${cell('Mid-2', r.mid2Marks, 30)}${cell('External', r.externalMarks, 100)}</div></div>`).join('')}</div>`);
               }
             });
           }
@@ -1124,7 +1131,7 @@
                   const g = gFor(val, max);
                   return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 8px;border-radius:6px;background:#FFFFFF;border:1px solid #E5E9F0;"><span style="color:#64748B;">${lbl}</span><span class="tabular-nums" style="font-weight:600;color:#0F172A;">${has ? `${val} <span style="color:#3157D5;">(${g})</span>` : '—'}</span></div>`;
                 };
-                openModal(`${st.studentName} (${st.rollNumber})`, `<div style="display:flex;flex-direction:column;gap:10px;">${st.records.map(r => `<div class="p-3 rounded-lg bg-surface-subtle border border-border" style="display:flex;flex-direction:column;gap:6px;"><div style="font-weight:600;font-size:14px;color:#0F172A;">${esc(r.subjectName)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">${cell('Mid-1', r.mid1Marks, 30)}${cell('Mid-2', r.mid2Marks, 30)}${cell('Lab / Int', r.internalMarks, 30)}${cell('External', r.externalMarks, 100)}</div></div>`).join('')}</div>`);
+                openModal(`${st.studentName} (${st.rollNumber})`, `<div style="display:flex;flex-direction:column;gap:10px;">${st.records.map(r => `<div class="p-3 rounded-lg bg-surface-subtle border border-border" style="display:flex;flex-direction:column;gap:6px;"><div style="font-weight:600;font-size:14px;color:#0F172A;">${esc(r.subjectName)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">${cell('Mid-1', r.mid1Marks, 30)}${cell('Mid-2', r.mid2Marks, 30)}${cell('External', r.externalMarks, 100)}</div></div>`).join('')}</div>`);
               }
             });
           }

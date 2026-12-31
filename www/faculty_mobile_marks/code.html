@@ -85,19 +85,19 @@
       <section class="grid grid-cols-2 gap-2.5">
         <div class="bg-surface border border-border rounded-xl p-3.5">
           <p class="font-label text-label-sm text-on-surface-variant">Students with Marks</p>
-          <p id="mk-kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">9</p>
+          <p id="mk-kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">0</p>
         </div>
         <div class="bg-surface border border-border rounded-xl p-3.5">
           <p class="font-label text-label-sm text-on-surface-variant">Average Score</p>
-          <p id="mk-kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">76.4%</p>
+          <p id="mk-kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">0.0%</p>
         </div>
         <div class="bg-surface border border-border rounded-xl p-3.5">
           <p class="font-label text-label-sm text-on-success-surface">Passed (≥ 40%)</p>
-          <p id="mk-kpi-pass" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">8</p>
+          <p id="mk-kpi-pass" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">0</p>
         </div>
         <div class="bg-surface border border-border rounded-xl p-3.5">
           <p class="font-label text-label-sm text-on-danger-surface">Needs Improvement</p>
-          <p id="mk-kpi-fail" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">1</p>
+          <p id="mk-kpi-fail" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">0</p>
         </div>
       </section>
 
@@ -105,18 +105,18 @@
       <section class="flex flex-col gap-2.5">
         <div class="flex items-center justify-between gap-2">
           <h2 class="font-title text-title-sm text-on-surface">Student Marks</h2>
-          <span id="mk-subtitle" class="font-label text-label-sm text-on-surface tabular-nums">Mid-Term 1 • All Years</span>
+          <span id="mk-subtitle" class="font-label text-label-sm text-on-surface tabular-nums">Loading...</span>
         </div>
-        <div id="marks-cards" class="flex flex-col gap-2.5"></div>
+        <div id="marks-cards" class="flex flex-col gap-2.5"><div class="bg-surface border border-border rounded-xl p-6 text-center text-body-sm text-on-surface-variant">Loading marks...</div></div>
       </section>
     </div>
 
-    <!-- Empty State (Shown when Semester 6 selected) -->
+    <!-- Empty State -->
     <section id="faculty-marks-empty" hidden class="bg-surface border border-border rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2">
       <div class="w-11 h-11 rounded-full bg-surface-subtle text-on-surface-variant flex items-center justify-center">
         <i data-lucide="file-spreadsheet" class="w-5 h-5" aria-hidden="true"></i>
       </div>
-      <h2 class="font-title text-title-sm text-on-surface">No marks uploaded for Semester 6 yet</h2>
+      <h2 class="font-title text-title-sm text-on-surface">No marks uploaded for this semester yet</h2>
       <p class="font-body text-body-sm text-on-surface-variant">Marks for this semester can be uploaded from the web portal.</p>
     </section>
   </main>
@@ -126,8 +126,8 @@
     <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-md max-h-[751px] flex flex-col overflow-hidden">
       <div class="px-4 py-3.5 border-b border-border flex items-center justify-between">
         <div>
-          <span id="sm-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">23HR1A3201 • Sem 3</span>
-          <h2 id="sm-modal-title" class="font-headline text-title-md text-on-surface mt-1.5">A R Chandana</h2>
+          <span id="sm-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">—</span>
+          <h2 id="sm-modal-title" class="font-headline text-title-md text-on-surface mt-1.5">Student</h2>
         </div>
         <button type="button" id="close-student-marks" aria-label="Close student marks details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
           <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
@@ -135,9 +135,9 @@
       </div>
       <div class="p-4 overflow-y-auto flex flex-col gap-3">
         <div class="grid grid-cols-3 gap-2">
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Max Marks</span><p id="sm-max" class="font-headline text-title-md text-on-surface tabular-nums">300</p></div>
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Obtained</span><p id="sm-obtained" class="font-headline text-title-md text-on-surface tabular-nums">238</p></div>
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sm-pct" class="font-headline text-title-md text-on-success-surface tabular-nums">79.3%</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Max Marks</span><p id="sm-max" class="font-headline text-title-md text-on-surface tabular-nums">0</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Obtained</span><p id="sm-obtained" class="font-headline text-title-md text-on-surface tabular-nums">0</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sm-pct" class="font-headline text-title-md text-on-surface tabular-nums">0.0%</p></div>
         </div>
         <div class="overflow-x-auto border border-border rounded-lg">
           <table class="w-full text-left border-collapse text-xs">

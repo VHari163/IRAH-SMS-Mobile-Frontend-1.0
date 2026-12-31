@@ -333,6 +333,13 @@ html, body, * {
 header.sticky {
   background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, #2563EB 100%) !important;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+  min-height: 70px !important;
+  padding: 14px 16px !important;
+}
+header.sticky img,
+header.sticky a.rounded-full {
+  width: 40px !important;
+  height: 40px !important;
 }
 main > section.bg-surface,
 main article.bg-surface,
@@ -382,12 +389,22 @@ nav[aria-label*="Mobile Navigation"] {
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid #DCE5F2;
   box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
-  padding-top: 6px;
-  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  padding-top: 10px !important;
+  padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
 }
 nav[aria-label*="Mobile Navigation"] a {
-  border-radius: 10px;
+  border-radius: 12px;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  font-size: 12px !important;
+  gap: 3px;
   transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+nav[aria-label*="Mobile Navigation"] a svg,
+nav[aria-label*="Mobile Navigation"] a i {
+  width: 22px !important;
+  height: 22px !important;
+  margin-bottom: 2px !important;
 }
 nav[aria-label*="Mobile Navigation"] a[aria-current="page"],
 nav[aria-label*="Mobile Navigation"] a.bg-primary-surface {

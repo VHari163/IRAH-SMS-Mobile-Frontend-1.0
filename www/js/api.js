@@ -1,7 +1,7 @@
 // Shared API client & UI helpers for Web & Mobile (Capacitor APK)
 (() => {
   const isNative = !!(window.Capacitor?.isNativePlatform?.() || location.protocol === 'capacitor:' || location.protocol === 'file:');
-  const DEFAULT_BASE = isNative ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
+  const DEFAULT_BASE = 'https://irah-sms-backend-10-production.up.railway.app';
   const getBase = () => {
     const saved = localStorage.getItem('sm_api_base');
     if (saved && /^https?:\/\//i.test(saved)) return saved.replace(/\/+$/, '');
@@ -24,20 +24,18 @@
     7: 'Semester 7 (IV-I)', 8: 'Semester 8 (IV-II)'
   }[Number(n)] || ('Semester ' + n));
 
-  const getToken = () => sessionStorage.getItem('sm_token') || localStorage.getItem('sm_token') || '';
+  const getToken = () => localStorage.getItem('sm_token') || sessionStorage.getItem('sm_token') || '';
   const getUser = () => {
     try {
-      return JSON.parse(sessionStorage.getItem('sm_user') || localStorage.getItem('sm_user') || 'null');
+      return JSON.parse(localStorage.getItem('sm_user') || sessionStorage.getItem('sm_user') || 'null');
     } catch { return null; }
   };
 
-  const setSession = (token, user, remember = false) => {
-    const store = remember ? localStorage : sessionStorage;
-    const other = remember ? sessionStorage : localStorage;
-    other.removeItem('sm_token');
-    other.removeItem('sm_user');
-    store.setItem('sm_token', token);
-    store.setItem('sm_user', JSON.stringify(user));
+  const setSession = (token, user) => {
+    sessionStorage.removeItem('sm_token');
+    sessionStorage.removeItem('sm_user');
+    localStorage.setItem('sm_token', token);
+    localStorage.setItem('sm_user', JSON.stringify(user));
   };
 
   const clearSession = () => {

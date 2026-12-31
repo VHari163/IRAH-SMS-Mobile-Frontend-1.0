@@ -84,26 +84,26 @@
     <section class="grid grid-cols-2 gap-2.5">
       <div class="bg-surface border border-border rounded-xl p-3.5">
         <p class="font-label text-label-sm text-on-surface-variant">Total Students</p>
-        <p id="kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">9</p>
+        <p id="kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">0</p>
       </div>
       <div class="bg-surface border border-border rounded-xl p-3.5">
         <p class="font-label text-label-sm text-on-surface-variant">Classes Conducted</p>
-        <p id="kpi-conducted" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">63</p>
+        <p id="kpi-conducted" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">0</p>
       </div>
       <div class="bg-surface border border-border rounded-xl p-3.5">
         <p class="font-label text-label-sm text-on-success-surface">Eligible (≥ 75%)</p>
-        <p id="kpi-eligible" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">5</p>
+        <p id="kpi-eligible" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-0.5">0</p>
       </div>
       <div class="bg-surface border border-border rounded-xl p-3.5">
         <p class="font-label text-label-sm text-on-danger-surface">At Risk (&lt; 75%)</p>
-        <p id="kpi-risk" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">4</p>
+        <p id="kpi-risk" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-0.5">0</p>
       </div>
       <div class="col-span-2 bg-surface border border-border rounded-xl p-3.5 flex items-center justify-between">
         <div>
           <p class="font-label text-label-sm text-on-surface-variant">Average Attendance</p>
-          <p id="att-subtitle" class="font-body text-body-sm text-on-surface-variant mt-0.5">Showing December 2026 • All Years</p>
+          <p id="att-subtitle" class="font-body text-body-sm text-on-surface-variant mt-0.5">Loading attendance...</p>
         </div>
-        <p id="kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums">73.4%</p>
+        <p id="kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums">0.0%</p>
       </div>
     </section>
 
@@ -111,9 +111,9 @@
     <section class="flex flex-col gap-2.5">
       <div class="flex items-center justify-between">
         <h2 class="font-title text-title-sm text-on-surface">Student Monthly Attendance</h2>
-        <span id="student-count-label" class="font-label text-label-sm text-on-surface tabular-nums">9 students</span>
+        <span id="student-count-label" class="font-label text-label-sm text-on-surface tabular-nums">0 students</span>
       </div>
-      <div id="att-cards" class="flex flex-col gap-2.5"></div>
+      <div id="att-cards" class="flex flex-col gap-2.5"><div class="bg-surface border border-border rounded-xl p-6 text-center text-body-sm text-on-surface-variant">Loading attendance...</div></div>
     </section>
   </main>
 
@@ -122,8 +122,8 @@
     <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-md max-h-[751px] flex flex-col overflow-hidden">
       <div class="px-4 py-3.5 border-b border-border flex items-center justify-between">
         <div>
-          <span id="sd-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">23HR1A3201 • Sem 3</span>
-          <h2 id="student-detail-title" class="font-headline text-title-md text-on-surface mt-1.5">A R Chandana</h2>
+          <span id="sd-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">—</span>
+          <h2 id="student-detail-title" class="font-headline text-title-md text-on-surface mt-1.5">Student</h2>
         </div>
         <button type="button" id="close-student-detail" aria-label="Close student attendance details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
           <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
@@ -131,9 +131,9 @@
       </div>
       <div class="p-4 overflow-y-auto flex flex-col gap-3">
         <div class="grid grid-cols-3 gap-2">
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Total</span><p id="sd-conducted" class="font-headline text-title-md text-on-surface tabular-nums">63</p></div>
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Attended</span><p id="sd-attended" class="font-headline text-title-md text-on-surface tabular-nums">28</p></div>
-          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sd-pct" class="font-headline text-title-md text-on-danger-surface tabular-nums">44.4%</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Total</span><p id="sd-conducted" class="font-headline text-title-md text-on-surface tabular-nums">0</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Attended</span><p id="sd-attended" class="font-headline text-title-md text-on-surface tabular-nums">0</p></div>
+          <div class="p-2.5 rounded-lg bg-surface-subtle"><span class="font-label text-label-sm text-on-surface-variant">Overall %</span><p id="sd-pct" class="font-headline text-title-md text-on-surface tabular-nums">0.0%</p></div>
         </div>
         <div class="overflow-x-auto border border-border rounded-lg">
           <table class="w-full text-left border-collapse text-xs">
